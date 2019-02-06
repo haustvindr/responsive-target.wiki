@@ -176,6 +176,164 @@ Because of this, the steps to follow are these:
 4. Copy the previously-first media query rules and paste them in your new one
 5. Modify the sizes names in the rules for the 3 first ones
 6. Add a new next size for the _to-size-*_ rules
-7. Proceed to add the new size to the rules in the rest of the breakpoints
+7. Fix the sizes names in the last "max" rule
+8. Proceed to add the new size to the _from-size-*_ rules in the rest of the breakpoints, except in the minimum one, where it's not needed, and in the last maximum one, where it's added to the _to-size-*_ rules instead
 
 It might look like a lot, but it's easier than you think. Let's check it in code form.
+
+1. First off, add the breakpoint
+```css
+/* We will "fix" the last breakpoint jumping 500px instead of 300px. */
+@media all and (min-width: 1801px) and (max-width: 2100px)
+{
+}
+
+/* This is the first of the list. Actually, it was. */
+@media all and (min-width: 1501px) and (max-width: 2000px)
+{
+	[data-responsive-target|='size']:not([data-responsive-target~='size-4']),
+	[data-responsive-target~='not-size-4'],
+	
+	[data-responsive-target~='from-size-5'],
+	
+	[data-responsive-target~='to-size-0'],
+	[data-responsive-target~='to-size-1'],
+	[data-responsive-target~='to-size-2'],
+	[data-responsive-target~='to-size-3'],
+	[data-responsive-target~='to-size-4']
+	{
+		display: none !important;
+	}
+}
+```
+
+2. Change the breakpoints widths
+3. Don't forget the last "max" breakpoint!
+```css
+@media all and (min-width: 1801px) and (max-width: 2100px)
+{
+}
+
+@media all and (min-width: 1501px) and (max-width: 1800px)
+{
+	[data-responsive-target|='size']:not([data-responsive-target~='size-4']),
+	[data-responsive-target~='not-size-4'],
+	
+	[data-responsive-target~='from-size-5'],
+	
+	[data-responsive-target~='to-size-0'],
+	[data-responsive-target~='to-size-1'],
+	[data-responsive-target~='to-size-2'],
+	[data-responsive-target~='to-size-3'],
+	[data-responsive-target~='to-size-4']
+	{
+		display: none !important;
+	}
+}
+
+...
+
+/* Don't forget to change the "max" breakpoint width at the end if needed. */
+@media all and (min-width: 2101px)
+{
+	...
+}
+```
+
+4. Copy the last breakpoint rules
+5. Modify the first rules to fix the size number
+6. Add a new next size to the _to-size-*_ rules
+```css
+@media all and (min-width: 1801px) and (max-width: 2100px)
+{
+	/* from size-4 to size-5 */
+	[data-responsive-target|='size']:not([data-responsive-target~='size-5']),
+	[data-responsive-target~='not-size-5'],
+	
+	/* from size-5 to size-6 */
+	[data-responsive-target~='from-size-6'],
+	
+	[data-responsive-target~='to-size-0'],
+	[data-responsive-target~='to-size-1'],
+	[data-responsive-target~='to-size-2'],
+	[data-responsive-target~='to-size-3'],
+	[data-responsive-target~='to-size-4'],
+	/* added the size-4 to the list */
+	[data-responsive-target~='to-size-5']
+	{
+		display: none !important;
+	}
+}
+```
+
+7. Fix the size names in the last "max" rule
+```css
+/* Last "max" rule. */
+@media all and (min-width: 2001px)
+{
+	/* from size-5 to size-6 */
+	[data-responsive-target|='size']:not([data-responsive-target~='size-6']),
+	[data-responsive-target~='not-size-6'],
+
+	[data-responsive-target~='to-size-0'],
+	[data-responsive-target~='to-size-1'],
+	[data-responsive-target~='to-size-2'],
+	[data-responsive-target~='to-size-3'],
+	[data-responsive-target~='to-size-4'],
+	[data-responsive-target~='to-size-5']
+	{
+		display: none !important;
+	}
+}
+```
+
+8. Finally, add the next size to the _from-size-*_ rules list in the rest of the breakpoints where needed, and in the _to-size-*_ in the "max" breakpoint
+
+```css
+...
+
+@media all and (min-width: 601px) and (max-width: 900px)
+{
+	/* won't change */
+	[data-responsive-target|='size']:not([data-responsive-target~='size-1']),
+	/* won't change */
+	[data-responsive-target~='not-size-1'],
+	
+	[data-responsive-target~='from-size-2'],
+	[data-responsive-target~='from-size-3'],
+	[data-responsive-target~='from-size-4'],
+	[data-responsive-target~='from-size-5'],
+	/* added the new 7th size */
+	[data-responsive-target~='from-size-6'],
+	
+	/* won't change */
+	[data-responsive-target~='to-size-0'],
+	[data-responsive-target~='to-size-1']
+	{
+		display: none !important;
+	}
+}
+
+...
+
+/* Last "max" rule. */
+@media all and (min-width: 2001px)
+{
+	[data-responsive-target|='size']:not([data-responsive-target~='size-6']),
+	[data-responsive-target~='not-size-6'],
+
+	[data-responsive-target~='to-size-0'],
+	[data-responsive-target~='to-size-1'],
+	[data-responsive-target~='to-size-2'],
+	[data-responsive-target~='to-size-3'],
+	[data-responsive-target~='to-size-4'],
+	[data-responsive-target~='to-size-5'],
+	/* added the size-6 to the list */
+	[data-responsive-target~='to-size-6']
+	{
+		display: none !important;
+	}
+}
+```
+
+It's not really complicated, but as seen requires a little fiddling by hand.
