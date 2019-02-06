@@ -88,7 +88,7 @@ For more information about the internal works check the [how it's made wiki page
 
 I went with numerical sizes to decouple the breakpoints from the accostumed physical counterpart, mainly because that coupling was not true in many cases (1000px can be either a small tablet, or a big desktop with a windowed browser, or a 2-in-1 device, or...). Therefore I wanted something that could show a progression and try to live in a "content apt for fit" world.
 
-Also, I am pretty fed of websites showing mobile controls in my desktop whenever I make the browser window slightly smaller, despite still having a lot of space.
+Also, I am pretty fed up with websites showing me mobile controls in my desktop whenever I make the browser window slightly smaller, despite still having a lot of space, which ended in me configuring a "transitional" breakpoint.
 
 Anyways. The naming scheme goes from size 0 to size 5. Changing the naming scheme is very easy, as you probably already guessed while I rambled on and on. You can even search and replace _size-*_ and be done with it.
 
