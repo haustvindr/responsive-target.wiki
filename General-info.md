@@ -6,21 +6,21 @@ After a couple of iterations the code stabilized and was separated from the main
 
 There is no fixed way to use this code, it is just pure CSS after all. Here are several easy possibilities:
 
-1. Download and include it in your templates with a _link_ tag
+1. **Download and include it in your templates with a _link_ tag**
 
 Pretty straightforward: `<link rel='stylesheet' href='<path-to-the-file.css>'>`
 
-2. Download and include it in your CSS code with the _@import_ rule
+2. **Download and include it in your CSS code with the _@import_ rule**
 
 Very similar to the prior one: `@import '<path-to-the-file.css>';`
 
-3. Download and combine it in your CSS code with a CSS preprocessor
+3. **Download and combine it in your CSS code with a CSS preprocessor**
 
 This is often my use case, because I work with neatly separated CSS files and then combine them in its final form with LESS' _@import_.
 
 The use case is the same as the previous one, except that you can use _@import_ everywhere to include the referenced file (as opposed to always-first standard _@import_ rule).
 
-4. Copy the source code and paste it in your CSS files
+4. **Copy the source code and paste it in your CSS files**
 
 After all, there are not that many lines of code.
 
@@ -92,7 +92,7 @@ Also, I am pretty fed up with websites showing me mobile controls in my desktop 
 
 Anyways. The naming scheme goes from size 0 to size 5. Changing the naming scheme is very easy, as you probably already guessed while I rambled on and on. You can even search and replace _size-*_ and be done with it.
 
-Except, it wouldn't work. Check it out the change from _size-0_ to _mobile_:
+Except, it wouldn't work. Check out the change from _size-0_ to _mobile_:
 
 ```css
 [data-responsive-target~='not-size-0'],
@@ -155,7 +155,7 @@ Then, you can set the prefix in the code above and be done with the renaming:
 
 This will effectively change the available target values to _in-*_, _not-*_, _from-*_ and _to-*_, where the **\*** is any name you want.
 
-I know, it's somewhat little complicated. This is due to the CSS selector's use in the code, and there's no way around it unless you want to substitute the "one for all" existing rules. In the [implementation specifics](https://github.com/haustvindr/responsive-target/wiki/Implementation-specifics) page there should be enough information to do it, if you still want to do it without prefixes.
+I know, it's somehow a little complicated. This is due to the CSS selector's use in the code, and there's no way around it unless you want to substitute the "one for all" existing rules. In the [implementation specifics](https://github.com/haustvindr/responsive-target/wiki/Implementation-specifics) page there should be enough information to do it, if you still want to do it without prefixes.
 
 ## Adding or deleting breakpoints
 
@@ -170,7 +170,7 @@ If you go through the breakpoints, you'll notice a pattern:
 - there are **n rules** for bigger sizes
 
 Because of this, the steps to follow are these:
-1. Add query breakpoint before any of the others
+1. Add the new media query breakpoint before any of the others
 2. Change the widths as necessary
 3. Don't forget to change the last query to reflect the new width!
 4. Copy the previously-first media query rules and paste them in your new one
