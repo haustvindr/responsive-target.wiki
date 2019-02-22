@@ -275,19 +275,14 @@ It might look like a lot, but it's easier than you think. Let's check it in code
 	[data-responsive-target|='size']:not([data-responsive-target~='size-6']),
 	[data-responsive-target~='not-size-6'],
 
-	[data-responsive-target~='to-size-0'],
-	[data-responsive-target~='to-size-1'],
-	[data-responsive-target~='to-size-2'],
-	[data-responsive-target~='to-size-3'],
-	[data-responsive-target~='to-size-4'],
-	[data-responsive-target~='to-size-5']
+	[data-responsive-target|='to-size']
 	{
 		display: none !important;
 	}
 }
 ```
 
-8. Finally, add the next size to the _from-size-*_ rules list in the rest of the breakpoints where needed, and in the _to-size-*_ in the "max" breakpoint
+8. Finally, add the next size to the _from-size-*_ rules list in the rest of the breakpoints where needed
 
 ```css
 ...
@@ -313,27 +308,6 @@ It might look like a lot, but it's easier than you think. Let's check it in code
 		display: none !important;
 	}
 }
-
-...
-
-/* Last "max" rule. */
-@media all and (min-width: 2001px)
-{
-	[data-responsive-target|='size']:not([data-responsive-target~='size-6']),
-	[data-responsive-target~='not-size-6'],
-
-	[data-responsive-target~='to-size-0'],
-	[data-responsive-target~='to-size-1'],
-	[data-responsive-target~='to-size-2'],
-	[data-responsive-target~='to-size-3'],
-	[data-responsive-target~='to-size-4'],
-	[data-responsive-target~='to-size-5'],
-	/* added the size-6 to the list */
-	[data-responsive-target~='to-size-6']
-	{
-		display: none !important;
-	}
-}
 ```
 
-It's not really complicated, but as seen requires a little fiddling by hand.
+It's not really complicated, but requires a little fiddling by hand.
