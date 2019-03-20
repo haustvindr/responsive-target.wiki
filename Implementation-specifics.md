@@ -107,7 +107,7 @@ Using this approach, is perfectly posible to add any number of intermediate brea
 
 The chosen widths come from my experience developing web UIs, and checking some statistics over the Internet. Those were too many to include here, but I specially like the presentation done in https://medium.freecodecamp.org/the-100-correct-way-to-do-css-breakpoints-88d6a5ba1862 though I don't really concur with his naming proposals as I favor a more abstract approach.
 
-Having a very big screen at work (+27 inches), I felt the need to include one las breakpoint for very big screens. There is too much empty space if you ever maximize a website in these screens, which is also true for "ultrawide" screens. My ideal workflow for websites supporting those sizes would be switching to a "adaptable" or "fluid" strategies when reaching that breakpoint, however you should do what is better for your project, the snippet merely provides an extra width to play with.
+Having a very big screen at work (+27 inches), I felt the need to include one last breakpoint for very big screens. There is too much empty space if you ever maximize a website in these screens, which is also true for "ultrawide" screens. My ideal workflow for websites supporting those sizes would be switching to a "adaptable" or "fluid" strategies when reaching that breakpoint, however you should do what is better for your project, the snippet merely provides an extra width to play with.
 
 ### It's all about the selectors
 
